@@ -1,0 +1,22 @@
+@page "/events"
+@inject EventCatalog Catalog
+@inject UserSession Session
+
+<PageTitle>Discover events | EventEase</PageTitle>
+<section class="page-intro">
+    <p class="eyebrow">MAKE A LITTLE SPACE FOR SOMETHING NEW</p>
+    <h1>Find your next <em>favorite.</em></h1>
+    <p>Good people, good places, no big production required.</p>
+</section>
+<section class="section-block events-list-section">
+    <div class="section-heading listing-heading">
+        <div><p class="eyebrow">BROOKLYN + NEW YORK</p><h2>On the calendar</h2></div>
+        <span class="result-count">@Catalog.GetAll().Count events</span>
+    </div>
+    <div class="event-grid">
+        @foreach (var eventItem in Catalog.GetAll())
+        {
+            <EventCard Event="eventItem" @bind-IsAttending="Session.Attendance[eventItem.Id]" />
+        }
+    </div>
+</section>

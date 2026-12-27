@@ -1,0 +1,41 @@
+@page "/"
+@inject EventCatalog Catalog
+@inject UserSession Session
+
+<PageTitle>EventEase | Find your people</PageTitle>
+<section class="home-hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CITY, A LITTLE CLOSER</p>
+        <h1>Good things<br />happen <em>together.</em></h1>
+        <p class="hero-description">Find small gatherings, local makers, and nights worth remembering.</p>
+        <a class="button button-dark" href="/events">Explore what's on <span aria-hidden="true">↗</span></a>
+        <div class="hero-proof"><span class="proof-dots"><i></i><i></i><i></i></span><span>Thoughtful events, picked for real life.</span></div>
+    </div>
+    <div class="hero-art" aria-label="A city gathering illustrated with colorful abstract shapes">
+        <div class="hero-sun"></div>
+        <div class="hero-shape shape-arch"></div>
+        <div class="hero-shape shape-disc"></div>
+        <div class="hero-shape shape-cutout"></div>
+        <div class="hero-caption"><span>01 / 04</span><span>Gather around</span></div>
+        <div class="hero-stamp">MEET<br />HERE</div>
+    </div>
+</section>
+
+<section class="section-block featured-section">
+    <div class="section-heading">
+        <div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Coming up nearby</h2></div>
+        <a class="text-link" href="/events">See all events <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="event-grid">
+        @foreach (var eventItem in Catalog.GetAll().Take(3))
+        {
+            <EventCard Event="eventItem" @bind-IsAttending="Session.Attendance[eventItem.Id]" />
+        }
+    </div>
+</section>
+
+<section class="community-strip">
+    <span class="strip-mark" aria-hidden="true">✳</span>
+    <p>Plans are better when they bring us <em>closer.</em></p>
+    <a href="/register" class="strip-link">Find your next thing <span aria-hidden="true">↗</span></a>
+</section>

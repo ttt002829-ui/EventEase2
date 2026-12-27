@@ -1,0 +1,31 @@
+<article class="event-card">
+    <div class="event-art @Event.Accent" aria-hidden="true">
+        <span class="art-orbit orbit-one"></span>
+        <span class="art-orbit orbit-two"></span>
+        <span class="art-number">@Event.StartsAt.ToString("dd")</span>
+        <span class="art-month">@Event.StartsAt.ToString("MMM")</span>
+        <span class="art-category">@Event.Category</span>
+    </div>
+    <div class="event-card-body">
+        <div class="event-card-meta">
+            <span>@Event.StartsAt.ToString("ddd, MMM d · h:mm tt")</span>
+            <span>@Event.City</span>
+        </div>
+        <h3><a href="/events/@Event.Id">@Event.Title</a></h3>
+        <p class="event-venue">@Event.Venue</p>
+        <div class="event-card-bottom">
+            <span class="event-price">$@Event.Price.ToString("0") <small>/ person</small></span>
+            <button class="attend-button @(IsAttending ? "is-attending" : "")" @onclick="ToggleAttendance" aria-pressed="@IsAttending">
+                @(IsAttending ? "Going ✓" : "I'm in +")
+            </button>
+        </div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public EventItem Event { get; set; } = default!;
+    [Parameter] public bool IsAttending { get; set; }
+    [Parameter] public EventCallback<bool> IsAttendingChanged { get; set; }
+
+    private Task ToggleAttendance() => IsAttendingChanged.InvokeAsync(!IsAttending);
+}

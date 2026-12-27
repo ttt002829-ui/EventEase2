@@ -1,0 +1,86 @@
+@page "/register"
+@inject UserSession Session
+
+<PageTitle>Join EventEase</PageTitle>
+<section class="register-page">
+    @if (isComplete)
+    {
+        <div class="confirmation-panel">
+            <span class="confirmation-mark" aria-hidden="true">✓</span>
+            <p class="eyebrow">YOU'RE ON THE LIST</p>
+            <h1>Welcome, <em>@Session.Name?.Split(' ')[0].</em></h1>
+            <p>Your EventEase profile is ready. Find a gathering that feels like you.</p>
+            <a class="button button-dark" href="/events">Explore events <span aria-hidden="true">↗</span></a>
+        </div>
+    }
+    else
+    {
+        <div class="register-aside">
+            <p class="eyebrow">A SEAT AT THE TABLE</p>
+            <h1>Make the city<br />feel <em>smaller.</em></h1>
+            <p>Keep track of the moments you want to show up for.</p>
+            <div class="aside-note"><span>01</span><span>Your next good story starts here.</span></div>
+        </div>
+        <div class="register-form-wrap">
+            <p class="eyebrow">CREATE YOUR PROFILE</p>
+            <h2>Join EventEase</h2>
+            <EditForm Model="Input" OnValidSubmit="CompleteRegistration" FormName="registration">
+                <DataAnnotationsValidator />
+                <div class="form-field">
+                    <label for="fullName">Full name</label>
+                    <InputText id="fullName" @bind-Value="Input.FullName" autocomplete="name" />
+                    <ValidationMessage For="() => Input.FullName" />
+                </div>
+                <div class="form-field">
+                    <label for="email">Email address</label>
+                    <InputText id="email" @bind-Value="Input.Email" type="email" autocomplete="email" />
+                    <ValidationMessage For="() => Input.Email" />
+                </div>
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <InputText id="password" @bind-Value="Input.Password" type="password" autocomplete="new-password" />
+                    <ValidationMessage For="() => Input.Password" />
+                </div>
+                <div class="form-field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <InputText id="confirmPassword" @bind-Value="Input.ConfirmPassword" type="password" autocomplete="new-password" />
+                    <ValidationMessage For="() => Input.ConfirmPassword" />
+                </div>
+                <ValidationSummary />
+                <button class="button button-dark form-submit" type="submit">Create my profile <span aria-hidden="true">↗</span></button>
+            </EditForm>
+            <p class="form-legal">Demo profile only. This sample does not store credentials or provide production authentication.</p>
+        </div>
+    }
+</section>
+
+@code {
+    private RegistrationInput Input { get; } = new();
+    private bool isComplete;
+
+    private void CompleteRegistration()
+    {
+        Session.Register(Input.FullName, Input.Email);
+        isComplete = true;
+    }
+
+    private sealed class RegistrationInput
+    {
+        [Required(ErrorMessage = "Please enter your name.")]
+        [StringLength(80, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 80 characters.")]
+        public string FullName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter your email address.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address.")]
+        [StringLength(254)]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please create a password.")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "Use at least 8 characters.")]
+        public string Password { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please confirm your password.")]
+        [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+}

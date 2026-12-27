@@ -1,0 +1,51 @@
+@page "/events/{Id:int}"
+@inject EventCatalog Catalog
+@inject UserSession Session
+
+<PageTitle>@(Event?.Title ?? "Event not found") | EventEase</PageTitle>
+@if (Event is null)
+{
+    <section class="empty-state">
+        <p class="eyebrow">EVENT NOT FOUND</p>
+        <h1>This one isn't on the calendar.</h1>
+        <p>It may have moved, or the link may be out of date.</p>
+        <a class="button button-dark" href="/events">Browse events</a>
+    </section>
+}
+else
+{
+    <section class="detail-page">
+        <a class="back-link" href="/events">← All events</a>
+        <div class="detail-layout">
+            <div class="detail-art @Event.Accent"><span class="detail-date">@Event.StartsAt.ToString("dd")<small>@Event.StartsAt.ToString("MMM")</small></span><span class="detail-art-caption">@Event.Category</span></div>
+            <div class="detail-copy">
+                <p class="eyebrow">@Event.Category</p>
+                <h1>@Event.Title</h1>
+                <p class="detail-description">@Event.Description</p>
+                <dl class="event-facts">
+                    <div><dt>WHEN</dt><dd>@Event.StartsAt.ToString("dddd, MMMM d · h:mm tt")</dd></div>
+                    <div><dt>WHERE</dt><dd>@Event.Venue<br />@Event.City</dd></div>
+                    <div><dt>AVAILABLE</dt><dd>@Event.SpotsLeft spots left</dd></div>
+                </dl>
+                <div class="detail-action"><span class="event-price">$@Event.Price.ToString("0") <small>/ person</small></span><button class="button button-dark" @onclick="ToggleAttendance">@(Session.Attendance[Event.Id] ? "You're going ✓" : "Count me in +")</button></div>
+                @if (Session.Attendance[Event.Id])
+                {
+                    <p class="inline-confirmation">You're on the list. See you there.</p>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private EventItem? Event => Catalog.Find(Id);
+
+    private void ToggleAttendance()
+    {
+        if (Event is not null)
+        {
+            Session.SetAttendance(Event.Id, !Session.Attendance[Event.Id]);
+        }
+    }
+}

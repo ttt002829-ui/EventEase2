@@ -1,0 +1,32 @@
+@inherits LayoutComponentBase
+@inject UserSession Session
+
+<div class="app-shell">
+    <header class="topbar">
+        <a class="wordmark" href="/" aria-label="EventEase home">
+            <span class="wordmark-mark">e</span><span>eventease</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="/events">Discover</a>
+            <a href="/register">Get started</a>
+        </nav>
+        <div class="account-slot">
+            @if (Session.IsRegistered)
+            {
+                <a class="account-link" href="/account"><span class="avatar">@Session.Initials</span><span>@Session.Name</span></a>
+            }
+            else
+            {
+                <a class="sign-in-link" href="/register">Join EventEase <span aria-hidden="true">↗</span></a>
+            }
+        </div>
+    </header>
+    <main>
+        @Body
+    </main>
+    <footer class="site-footer">
+        <a class="wordmark footer-mark" href="/">eventease<span class="wordmark-dot">.</span></a>
+        <span>Make room for a good story.</span>
+        <span>© 2026 EventEase</span>
+    </footer>
+</div>

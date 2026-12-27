@@ -1,0 +1,17 @@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Page not found | EventEase</PageTitle>
+        <LayoutView Layout="typeof(MainLayout)">
+            <section class="empty-state">
+                <p class="eyebrow">404 / ROUTE NOT FOUND</p>
+                <h1>That event isn't on the map.</h1>
+                <p>Check the address or return to the event list.</p>
+                <a class="button button-dark" href="/events">Browse events</a>
+            </section>
+        </LayoutView>
+    </NotFound>
+</Router>
